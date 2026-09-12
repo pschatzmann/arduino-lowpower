@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 
-#include "LowPowerCommon.h"
+#include "LowPowerConfig.h"
 
 namespace low_power {
 
@@ -48,22 +48,23 @@ class ArduinoLowPowerCommon {
     return true;
   }
 
-  /// sets the flag to be active
-  virtual void setActive(bool flag) { is_active = false; }
+  /// Sets the flag to be active/inactive
+  virtual void setActive(bool flag) { is_active = flag; }
 
-  /// Defiles the active time
+  /// Defines the active time
   virtual void setActiveTime(uint32_t time, time_unit_t time_unit_type) {
     timeout_us = toUs(time, time_unit_type);
     is_active = true;
     char msg[80];
-    sprintf(msg, "timeout %u ms", timeout_us);
+    sprintf(msg, "timeout %lu us", (unsigned long)timeout_us);
     LP_LOG(msg);
     timeout_end_ms = millis() + (timeout_us / 1000);
   }
 
-  /// Checks if we are active (not sleeping)
+  /// Checks if we should be active (not sleeping) considering the defined setActiveTime()
   virtual bool isActive() {
     if (timeout_end_ms > 0 && millis() > timeout_end_ms) {
+      LP_LOG("timed out");
       LP_LOG("timed out");
       return false;
     }
@@ -81,8 +82,7 @@ class ArduinoLowPowerCommon {
     return result;
   }
 
-  /// @brief Triggers the processing to be active or sleeping based on the set
-  /// definitions
+  /// Sets processor into sleep mode if active is false
   virtual void process() {
     // check if we need to be active
     if (isActive()) return;

@@ -102,6 +102,27 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
         }
       } break;
 
+      case sleep_mode_enum_t::deepSleep: {
+        // use wakup pins
+        if (wakeup_pins.size() > 0) {
+          if (wakeup_pins.size() > 1) return false;
+          if (wakeup_pins[0].change_type == pin_change_t::on_high) {
+            sleep_goto_dormant_until_edge_high(wakeup_pins[0].pin);
+          } else {
+            sleep_goto_dormant_until_edge_low(wakeup_pins[0].pin);
+          }
+        } else if (sleep_time_us > 0) {
+          // use time to sleep
+          sleep_goto_sleep_for(sleep_time_us / 1000, timer_cb);
+          if (is_restart) rp2040.reboot();
+
+        } else {
+          // no wakeup !
+          processor_deep_sleep();
+          if (is_restart) rp2040.reboot();
+        }
+        return true;
+      }
 
       case sleep_mode_enum_t::modemSleep:
         delay(sleep_time_us / 1000);
