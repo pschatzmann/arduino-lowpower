@@ -33,7 +33,7 @@ void setup() {
 }
 
 void loop() {
-  Serial.print("processing...");
+  Serial.println("processing...");
   // sleeping for 5 sec
   LowPower.process();  
 }

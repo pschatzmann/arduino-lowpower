@@ -14,6 +14,6 @@ void setup() {
 }
 
 void loop() {
-  Serial.print("loop running for 2 sec");
+  Serial.println("loop running for 2 sec");
   LowPower.process();
 }

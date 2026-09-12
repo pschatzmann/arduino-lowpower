@@ -6,5 +6,5 @@
 #endif
 
 /// Activate / deactivate log
-//#define LP_LOG(x) { Serial.println(x); Serial.flush(); }
-#define LP_LOG(x) 
+#define LP_LOG(x) { Serial.println(x); Serial.flush(); }
+//#define LP_LOG(x) 

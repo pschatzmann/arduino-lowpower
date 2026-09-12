@@ -2,6 +2,7 @@
 
 #include "LowPowerCommon.h"
 #include "drivers/rp2040/pico_sleep.h"
+#include "drivers/rp2040/pico_rosc.h"
 #include "hardware/vreg.h"
 #include "vector"
 
@@ -52,6 +53,39 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
   bool sleep(void) override {
     bool rc = false;
     switch (sleep_mode) {
+      case sleep_mode_enum_t::deepSleep: {
+        // use wakup pins
+        if (wakeup_pins.size() > 0) {
+          if (wakeup_pins.size() > 1) {
+            LP_LOG("Error: only 1 wakeup pin is supported");
+            return false;
+          }
+          if (wakeup_pins[0].change_type == pin_change_t::on_high) {
+            LP_LOG("sleep_goto_dormant_until_edge_high start");
+            sleep_goto_dormant_until_edge_high(wakeup_pins[0].pin);
+          } else {
+            LP_LOG("sleep_goto_dormant_until_edge_low start");
+            sleep_goto_dormant_until_edge_low(wakeup_pins[0].pin);
+          }
+        } else if (sleep_time_us > 0) {
+          // use time to sleep
+          sleep_run_from_xosc();
+          LP_LOG("sleep_goto_sleep_for");
+          sleep_goto_sleep_for(sleep_time_us / 1000, timer_cb);
+          // back from dormant state
+          rosc_enable();
+          LP_LOG("sleep_goto_sleep_for: ended");
+          if (is_restart) rp2040.reboot();
+
+        } else {
+          // no wakeup !
+          LP_LOG("processor_deep_sleep");
+          processor_deep_sleep();
+          if (is_restart) rp2040.reboot();
+        }
+        return true;
+      }
+
       case sleep_mode_enum_t::lightSleep: {
         int idx = 0;
         for (auto pin : wakeup_pins) {
@@ -68,27 +102,6 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
         }
       } break;
 
-      case sleep_mode_enum_t::deepSleep: {
-        // use wakup pins
-        if (wakeup_pins.size() >= 0) {
-          if (wakeup_pins.size() > 1) return false;
-          if (wakeup_pins[0].change_type == pin_change_t::on_high) {
-            sleep_goto_dormant_until_edge_high(wakeup_pins[0].pin);
-          } else {
-            sleep_goto_dormant_until_edge_low(wakeup_pins[0].pin);
-          }
-        } else if (sleep_time_us > 0) {
-          // use time to sleep
-          sleep_goto_sleep_for(sleep_time_us / 1000, timer_cb);
-          if (is_restart) rp2040.reboot();
-
-        } else {
-          // no wakeup !
-          processor_deep_sleep();
-          if (is_restart) rp2040.reboot();
-        }
-        return true;
-      }
 
       case sleep_mode_enum_t::modemSleep:
         delay(sleep_time_us / 1000);
@@ -104,21 +117,21 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
   }
 
   bool setSleepTime(uint32_t time, time_unit_t time_unit_type) override {
-    sleep_time_us = (toUs(time, time_unit_type));
-    return sleep_mode == sleep_mode_enum_t::lightSleep ||
-           wakeup_pins.size() == 0;
+    sleep_time_us = toUs(time, time_unit_type);
+    return true;
   }
 
   bool addWakeupPin(int pin, pin_change_t change_type) override {
     PinChangeDef pin_change_def{pin, change_type};
     wakeup_pins.push_back(pin_change_def);
-    return sleep_mode == sleep_mode_enum_t::lightSleep || sleep_time_us == 0;
+    return true;
   }
 
   void clear() {
     ArduinoLowPowerCommon::clear();
     sleep_time_us = 0;
     is_wait_for_pin = false;
+    is_restart = false;
     wakeup_pins.clear();
   }
 
@@ -139,6 +152,7 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
   bool is_wait_for_pin = false;
   bool is_restart = false;
   int timer_update_delay = 2;
+  dormant_source_t dormant_source = DORMANT_SOURCE_ROSC; //DORMANT_SOURCE_XOSC;
 
   static void timer_cb(unsigned int) {}
 
@@ -165,6 +179,7 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
   }
 
   void light_sleep_begin() {
+    LP_LOG("light_sleep_begin");
     delay(timer_update_delay);
     set_sys_clock_khz(
         10000,
@@ -175,6 +190,7 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
                                           // seetime_unit_t::ms pretty stable
   }
   void light_sleep_end() {
+    LP_LOG("light_sleep_begin");
     if (is_restart) rp2040.reboot();
     vreg_set_voltage(
         VREG_VOLTAGE_DEFAULT);  // corresponds to 1.10V, not sure if

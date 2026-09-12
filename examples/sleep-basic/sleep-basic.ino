@@ -13,6 +13,6 @@ void setup() {
 }
 
 void loop() {
-  Serial.print("loop every 1000 time_unit_t::ms");
+  Serial.println("loop every 1000 time_unit_t::ms");
   LowPower.sleepFor(1000, time_unit_t::ms);
 }

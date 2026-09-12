@@ -12,7 +12,7 @@ void setup() {
 }
 
 void loop() {
-  Serial.print("run once");
+  Serial.println("run once");
   LowPower.sleep();
-  Serial.print("never called");
+  Serial.println("never called");
 }

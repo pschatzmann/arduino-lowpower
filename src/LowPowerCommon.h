@@ -54,6 +54,7 @@ class ArduinoLowPowerCommon {
   /// Defiles the active time
   virtual void setActiveTime(uint32_t time, time_unit_t time_unit_type) {
     timeout_us = toUs(time, time_unit_type);
+    is_active = true;
     char msg[80];
     sprintf(msg, "timeout %u ms", timeout_us);
     LP_LOG(msg);
@@ -63,14 +64,10 @@ class ArduinoLowPowerCommon {
   /// Checks if we are active (not sleeping)
   virtual bool isActive() {
     if (timeout_end_ms > 0 && millis() > timeout_end_ms) {
-      Serial.println("timed out");
+      LP_LOG("timed out");
       return false;
     }
-    if (!is_active) {
-      Serial.println("set to inactive");
-      return false;
-    } 
-    return true;
+    return is_active;
   }
 
   /// same as isActive()
@@ -129,11 +126,11 @@ class ArduinoLowPowerCommon {
     time_unit = time_unit_t::ms;
     timeout_us = 0;
     timeout_end_ms = 0; 
-    is_active = true;
+    is_active = false;
   }
 
  protected:
-  bool is_active = true;
+  bool is_active = false;
   uint32_t timeout_end_ms = 0;
   uint32_t timeout_us = 0;
   time_unit_t time_unit = time_unit_t::ms;
@@ -148,7 +145,7 @@ class ArduinoLowPowerCommon {
       case time_unit_t::us:
         return time;
     }
-    Serial.println("undefined error");
+    LP_LOG("undefined error");
     return 0;
   }
 };
