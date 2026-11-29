@@ -176,6 +176,9 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
   bool is_wait_for_pin = false;
   bool is_restart = false;
   int timer_update_delay = 2;
+  uint32_t saved_sys_clock_khz = 0;
+  enum vreg_voltage saved_voltage = VREG_VOLTAGE_DEFAULT;
+  bool is_clock_reduced = false;
   dormant_source_t dormant_source = DORMANT_SOURCE_ROSC; //DORMANT_SOURCE_XOSC;
 
   struct ClockState {
@@ -223,24 +226,42 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
     light_sleep_end();
   }
 
+  /// Lowest system clock (in kHz) the PLL can generate (>= 15.3 MHz with the
+  /// SDK's 750 MHz minimum VCO frequency)
+  static uint32_t lowest_sys_clock_khz() {
+    uint vco, postdiv1, postdiv2;
+    for (uint32_t khz = 10000; khz <= 48000; khz += 1000) {
+      if (check_sys_clock_khz(khz, &vco, &postdiv1, &postdiv2)) return khz;
+    }
+    return 0;
+  }
+
   void light_sleep_begin() {
     LP_LOG("light_sleep_begin");
+    saved_sys_clock_khz = clock_get_hz(clk_sys) / 1000;
+    saved_voltage = vreg_get_voltage();
+    is_clock_reduced = false;
     delay(timer_update_delay);
-    set_sys_clock_khz(
-        10000,
-        false);  // Set System clock to 10 MHz, sys_clock_khz(10000,
-                 // true); did not work for me
-    delay(timer_update_delay);
-    vreg_set_voltage(VREG_VOLTAGE_0_95);  // 0.85V did not work, 0.95V
-                                          // seetime_unit_t::ms pretty stable
+    uint32_t khz = lowest_sys_clock_khz();
+    if (khz > 0 && set_sys_clock_khz(khz, false)) {
+      is_clock_reduced = true;
+      delay(timer_update_delay);
+      // only lower the voltage when we really run at the low clock
+      vreg_set_voltage(VREG_VOLTAGE_0_95);  // 0.85V did not work
+    } else {
+      LP_LOG("light_sleep_begin: could not reduce sys clock");
+    }
   }
+
   void light_sleep_end() {
     LP_LOG("light_sleep_end");
     if (is_restart) rp2040.reboot();
-    vreg_set_voltage(
-        VREG_VOLTAGE_DEFAULT);  // corresponds to 1.10V, not sure if
-                                // that is really required for 48 MHz
-    set_sys_clock_48mhz();      // Set System clock back to 48 MHz
+    if (!is_clock_reduced) return;
+    // restore the voltage before increasing the clock again
+    vreg_set_voltage(saved_voltage);
+    delay(timer_update_delay);
+    set_sys_clock_khz(saved_sys_clock_khz, true);
+    is_clock_reduced = false;
     delay(timer_update_delay);
   }
 

@@ -13,7 +13,7 @@ This library allows the use of the low power features for the following architec
 
 We support the sleep modes lightSleep and deepSleep: The difference between them is the power saving and wakeup time.
 
-The [common API](https://pschatzmann.github.io/arduino-lowpower/docs/html/classlow__power_1_1ArduinoLowPowerCommon.html) supports the definition of
+The [common API](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerCommon.html) supports the definition of
 
 - the sleep mode
 - the active time
@@ -47,12 +47,12 @@ Further examples can be found [here](examples).
 
 ## Documentaion
 
-There is a [common API](https://pschatzmann.github.io/arduino-lowpower/docs/html/classlow__power_1_1ArduinoLowPowerCommon.html): however each architecture might support some specific additional methods to fine tune the processing:
+There is a [common API](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerCommon.html): however each architecture might support some specific additional methods to fine tune the processing:
 
-- [RP2040](https://pschatzmann.github.io/arduino-lowpower/docs/html/classlow__power_1_1ArduinoLowPowerRP2040.html)
-- [ESP32](https://pschatzmann.github.io/arduino-lowpower/docs/html/classlow__power_1_1ArduinoLowPowerESP32.html)
-- [ESP8266](https://pschatzmann.github.io/arduino-lowpower/docs/html/classlow__power_1_1ArduinoLowPowerESP8266.html)
-- [SAMD](https://pschatzmann.github.io/arduino-lowpower/docs/html/classlow__power_1_1ArduinoLowPowerSAMD.html)
+- [RP2040](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerRP2040.html)
+- [ESP32](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP32.html)
+- [ESP8266](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP8266.html)
+- [SAMD](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerSAMD.html)
 
 ## Project Status
 
