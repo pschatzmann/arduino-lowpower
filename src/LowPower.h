@@ -10,7 +10,7 @@
 #  include "LowPowerRP2040.h"
 #elif defined(ARDUINO_ARCH_SAMD)
 #  include "LowPowerSAMD.h"
-#elif defined(ARDUINO_attiny)
+#elif defined(ARDUINO_attiny) || defined(ARDUINO_ARCH_AVR)
 #  include "LowPowerATTiny.h"
 #else
 #  error The library is not compatible with your board

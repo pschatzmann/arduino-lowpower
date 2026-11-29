@@ -74,14 +74,18 @@ void ArduinoLowPowerClass::setAlarmIn(uint32_t millis) {
 		attachInterruptWakeup(RTC_ALARM_WAKEUP, NULL, (irq_mode)0);
 	}
 
+	// the RTC has a resolution of 1 second: round up and make sure that the
+	// alarm is never set to the current second, which might already be over
+	uint32_t seconds = (millis + 999) / 1000;
+	if (seconds == 0) seconds = 1;
 	uint32_t now = rtc.getEpoch();
-	rtc.setAlarmEpoch(now + millis/1000);
+	rtc.setAlarmEpoch(now + seconds);
 	rtc.enableAlarm(rtc.MATCH_YYMMDDHHMMSS);
 }
 
 void ArduinoLowPowerClass::attachInterruptWakeup(uint32_t pin, voidFuncPtr callback, irq_mode mode) {
 
-	if (pin > PINS_COUNT) {
+	if (pin >= PINS_COUNT) {
 		// check for external wakeup sources
 		// RTC library should call this API to enable the alarm subsystem
 		switch (pin) {
@@ -181,7 +185,7 @@ void ArduinoLowPowerClass::detachAdcInterrupt()
 	while (ADC->STATUS.bit.SYNCBUSY) {}
 
 	// Disable ADC in standby mode
-	ADC->CTRLA.bit.RUNSTDBY = 1;
+	ADC->CTRLA.bit.RUNSTDBY = 0;
 	while (ADC->STATUS.bit.SYNCBUSY) {}
 
 	// Disable window interrupt

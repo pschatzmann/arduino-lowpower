@@ -7,6 +7,9 @@
  */
 
 #include "LowPower.h"
+#ifdef ESP32
+#  include <WiFi.h>
+#endif
 
 const char* ssid = "SSID";
 const char* password = "PWD";

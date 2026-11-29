@@ -19,12 +19,19 @@ class ArduinoLowPowerSAMD : public ArduinoLowPowerCommon {
     bool rc = false;
     switch (sleep_mode) {
       case sleep_mode_enum_t::lightSleep:
-        samd.sleep(sleep_time_us / 1000);
+        // no sleep time: sleep until a wakeup pin fires
+        if (sleep_time_us == 0)
+          samd.sleep();
+        else
+          samd.sleep(sleepTimeMs());
         rc = true;
         break;
 
       case sleep_mode_enum_t::deepSleep:
-        samd.deepSleep(sleep_time_us / 1000);
+        if (sleep_time_us == 0)
+          samd.deepSleep();
+        else
+          samd.deepSleep(sleepTimeMs());
         rc = true;
         break;
 
@@ -50,7 +57,6 @@ class ArduinoLowPowerSAMD : public ArduinoLowPowerCommon {
 
   void clear() {
     ArduinoLowPowerCommon::clear();
-    samd.detachAdcInterrupt();
     sleep_time_us = 0;
   }
   
@@ -73,12 +79,20 @@ class ArduinoLowPowerSAMD : public ArduinoLowPowerCommon {
     return result;
   }
  protected:
-  uint32_t sleep_time_us = 0;
+  uint64_t sleep_time_us = 0;
   ArduinoLowPowerClass samd;
 
   static void callback() {}
 
-  PinStatus toMode(pin_change_t ct) {
+  /// The RTC alarm has a resolution of 1 second: round up so that we never
+  /// set an alarm in the current (already started) second
+  uint32_t sleepTimeMs() {
+    uint64_t ms = (sleep_time_us + 999) / 1000;
+    if (ms < 1000) ms = 1000;
+    return (uint32_t)ms;
+  }
+
+  irq_mode toMode(pin_change_t ct) {
     switch (ct) {
       case pin_change_t::on_high:
         return RISING;

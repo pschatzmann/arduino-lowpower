@@ -59,15 +59,34 @@ class ArduinoLowPowerESP8266 : public ArduinoLowPowerCommon {
         rc = wifi_set_sleep_type(MODEM_SLEEP_T);
         break;
 
-      // wakup by external pin
-      case sleep_mode_enum_t::lightSleep:
-        if (sleep_time_us != 0 || gpio_count == 0) return false;
-        rc = wifi_set_sleep_type(LIGHT_SLEEP_T);
-        break;
+      // forced light sleep: wakeup by external pin and/or timer.
+      // Attention: WiFi is switched off and must be restarted after wakeup
+      case sleep_mode_enum_t::lightSleep: {
+        if (sleep_time_us == 0 && gpio_count == 0) return false;
+        WiFi.mode(WIFI_OFF);  // forced light sleep requires the modem off
+        wifi_fpm_set_sleep_type(LIGHT_SLEEP_T);
+        wifi_fpm_set_wakeup_cb(fpm_wakeup_cb);
+        wifi_fpm_open();
+        if (sleep_time_us > 0) {
+          // supported range: 10000 - 0xFFFFFFE us
+          uint64_t us = sleep_time_us;
+          if (us < 10000) us = 10000;
+          if (us > 0xFFFFFFE) us = 0xFFFFFFE;
+          wifi_fpm_do_sleep((uint32_t)us);
+          // we go to sleep during the delay: it must be longer than the sleep
+          delay((uint32_t)(us / 1000) + 1);
+        } else {
+          // 0xFFFFFFF: sleep until a gpio wakeup
+          wifi_fpm_do_sleep(0xFFFFFFF);
+          delay(10);
+        }
+        wifi_fpm_close();
+        rc = true;
+      } break;
 
       // responsible for periodic wake-ups
       case sleep_mode_enum_t::deepSleep: {
-        if (gpio_count != 0 || sleep_time_us == 0) return false;
+        if (sleep_time_us == 0) return false;
         system_deep_sleep_set_option(sleep_option);
         if (is_instant)
           system_deep_sleep_instant(sleep_time_us);
@@ -87,20 +106,21 @@ class ArduinoLowPowerESP8266 : public ArduinoLowPowerCommon {
 
   bool setSleepTime(uint32_t time, time_unit_t time_unit_type) override {
     if (sleep_mode == sleep_mode_enum_t::modemSleep) return false;
-    setSleepMode(sleep_mode_enum_t::deepSleep);
     sleep_time_us = (toUs(time, time_unit_type));
-    return gpio_count == 0;
+    return true;
   }
 
+  /// Wakeup pins are only supported in lightSleep (only level triggers work)
   bool addWakeupPin(int pin, pin_change_t change_type) override {
-    if (sleep_mode == sleep_mode_enum_t::modemSleep) return false;
-    setSleepMode(sleep_mode_enum_t::lightSleep);
+    if (sleep_mode == sleep_mode_enum_t::modemSleep ||
+        sleep_mode == sleep_mode_enum_t::deepSleep)
+      return false;
     GPIO_INT_TYPE int_type = (change_type == pin_change_t::on_high)
                                  ? GPIO_PIN_INTR_HILEVEL
                                  : GPIO_PIN_INTR_LOLEVEL;
-    gpio_pin_wakeup_enable(digitalPinToInterrupt(pin), int_type);
+    gpio_pin_wakeup_enable(GPIO_ID_PIN(pin), int_type);
     gpio_count++;
-    return sleep_time_us == 0;
+    return true;
   }
 
   /**
@@ -131,6 +151,8 @@ class ArduinoLowPowerESP8266 : public ArduinoLowPowerCommon {
   uint8_t sleep_option = 1;  // 1 (rf calibration)
   bool is_instant = false;
   uint16_t gpio_count = 0;
+
+  static void fpm_wakeup_cb() {}
 };
 
 static ArduinoLowPowerESP8266 LowPower;

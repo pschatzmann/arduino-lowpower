@@ -1,5 +1,9 @@
 # Low Power Library
 
+[![Arduino Library](https://img.shields.io/badge/Arduino-Library-blue.svg)](https://www.arduino.cc/reference/en/libraries/)
+[![Documentation](https://img.shields.io/badge/API-Documentation-blue.svg)](https://pschatzmann.github.io/arduino-lowpower/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 If you want to process sensor readings powered by batteries it is critical that the power usage is minimized to extend the battery life. This can be achieved by different means (e.g. reducing the cpu speed, adjusting the voltage) or by sleeping the processor. 
 
 
@@ -9,7 +13,7 @@ This library allows the use of the low power features for the following architec
 - ESP8266
 - RP2040
 - SAMD
-- ATTiny
+- AVR: ATTiny and ATmega (e.g. Arduino Nano, Uno)
 
 We support the sleep modes lightSleep and deepSleep: The difference between them is the power saving and wakeup time.
 
@@ -53,6 +57,7 @@ There is a [common API](https://pschatzmann.github.io/arduino-lowpower/classlow_
 - [ESP32](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP32.html)
 - [ESP8266](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP8266.html)
 - [SAMD](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerSAMD.html)
+- [AVR (ATTiny, ATmega)](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerATTiny.html)
 
 ## Project Status
 

@@ -5,7 +5,8 @@
 namespace low_power {
 
 /**
- * @brief Low Power Management for TBD.
+ * @brief Template for the implementation of a new architecture: it is not
+ * included by LowPower.h.
  * @author Phil Schatzmann
  *
  */
@@ -57,6 +58,7 @@ class ArduinoLowPowerTemplate : public ArduinoLowPowerCommon {
   }
 
   bool setSleepTime(uint32_t time, time_unit_t time_unit_type) override {
+    sleep_time_us = toUs(time, time_unit_type);
     return true;
   }
 
@@ -71,12 +73,10 @@ class ArduinoLowPowerTemplate : public ArduinoLowPowerCommon {
   void clear() {
     ArduinoLowPowerCommon::clear();
     sleep_time_us = 0;
-    sleep_option = 1;
-    is_instant = false;
-    gpio_count = 0;
   }
 
  protected:
+  uint64_t sleep_time_us = 0;
 };
 
 static ArduinoLowPowerTemplate LowPower;

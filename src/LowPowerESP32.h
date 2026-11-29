@@ -95,13 +95,13 @@ class ArduinoLowPowerESP32 : public ArduinoLowPowerCommon {
   bool setSleepTime(uint32_t time, time_unit_t time_unit) override {
     if (sleep_mode == sleep_mode_enum_t::modemSleep) return false;
     sleep_time_us = toUs(time, time_unit);
-    return esp_sleep_enable_timer_wakeup(toUs(time, time_unit)) == ESP_OK;
+    return esp_sleep_enable_timer_wakeup(sleep_time_us) == ESP_OK;
   }
 
 #if ESP_STD_SLEEP
   bool addWakeupPin(int pin, pin_change_t change_type) override {
     if (sleep_mode == sleep_mode_enum_t::modemSleep) return false;
-    pin_mask |= 1 << pin;
+    pin_mask |= 1ULL << pin;
     switch (change_type) {
       case pin_change_t::on_high: {
         if (wakeup_type == wakeup_t::ext0)
@@ -150,7 +150,7 @@ class ArduinoLowPowerESP32 : public ArduinoLowPowerCommon {
 #if !ESP_STD_SLEEP && !CONFIG_IDF_TARGET_ESP32H2
   bool addWakeupPin(int pin, pin_change_t change_type) override {
     if (sleep_mode == sleep_mode_enum_t::modemSleep) return false;
-    pin_mask |= 1 << pin;
+    pin_mask |= 1ULL << pin;
     if (sleep_mode == sleep_mode_enum_t::deepSleep) {
       esp_deep_sleep_enable_gpio_wakeup(pin_mask,
                                         change_type == pin_change_t::on_high
@@ -172,8 +172,9 @@ class ArduinoLowPowerESP32 : public ArduinoLowPowerCommon {
   /// Wakup by touch pin
   bool addWakeupTouchPin(int pin, int touch_threshold = TOUCH_THREASHOLD) {
 #if ESP_STD_SLEEP
-    if (!isTouchPin(pin)) return false;
+    if (digitalPinToTouchChannel(pin) < 0) return false;  // not a touch pin
     touchSleepWakeUpEnable(pin, touch_threshold);
+    if (!isTouchPin(pin)) touch_pins.push_back(pin);
     return true;
 #else
     return false;
@@ -207,9 +208,9 @@ class ArduinoLowPowerESP32 : public ArduinoLowPowerCommon {
 
  protected:
   wakeup_t wakeup_type = wakeup_t::ext1;
-  uint32_t sleep_time_us = 0;
+  uint64_t sleep_time_us = 0;
   std::vector<int> touch_pins;
-  uint32_t pin_mask = 0;
+  uint64_t pin_mask = 0;
 
   void wifiSetPS(wifi_ps_type_t type) {
 #if !CONFIG_IDF_TARGET_ESP32H2

@@ -114,7 +114,8 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
         } else {
           light_sleep();
         }
-      } break;
+        return true;
+      }
 
       case sleep_mode_enum_t::modemSleep:
         delay(sleep_time_us / 1000);
