@@ -206,6 +206,8 @@ static void&#160;</td><td class="memItemRight" valign="bottom"><b>timer_cb</b> (
 <tr class="memitem:a2b47c22512a448a9b75e3c4813d37e90" id="r_a2b47c22512a448a9b75e3c4813d37e90"><td class="memItemLeft" align="right" valign="top"><a id="a2b47c22512a448a9b75e3c4813d37e90" name="a2b47c22512a448a9b75e3c4813d37e90"></a>
 static void&#160;</td><td class="memItemRight" valign="bottom"><b>interrupt_cb</b> ()</td></tr>
 <tr class="separator:a2b47c22512a448a9b75e3c4813d37e90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a803b6916d6b411ab9c3095817c9a3a15" id="r_a803b6916d6b411ab9c3095817c9a3a15"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#a803b6916d6b411ab9c3095817c9a3a15">lowest_sys_clock_khz</a> ()</td></tr>
+<tr class="separator:a803b6916d6b411ab9c3095817c9a3a15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -224,6 +226,15 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_restart</b> = fals
 <tr class="memitem:a833644e39f1ca892f2aa1b4a1f7afb04" id="r_a833644e39f1ca892f2aa1b4a1f7afb04"><td class="memItemLeft" align="right" valign="top"><a id="a833644e39f1ca892f2aa1b4a1f7afb04" name="a833644e39f1ca892f2aa1b4a1f7afb04"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>timer_update_delay</b> = 2</td></tr>
 <tr class="separator:a833644e39f1ca892f2aa1b4a1f7afb04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed978459f7d28cd56f59e9bf346eef50" id="r_aed978459f7d28cd56f59e9bf346eef50"><td class="memItemLeft" align="right" valign="top"><a id="aed978459f7d28cd56f59e9bf346eef50" name="aed978459f7d28cd56f59e9bf346eef50"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>saved_sys_clock_khz</b> = 0</td></tr>
+<tr class="separator:aed978459f7d28cd56f59e9bf346eef50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c532034d0fa806616ea0a398d98349e" id="r_a4c532034d0fa806616ea0a398d98349e"><td class="memItemLeft" align="right" valign="top"><a id="a4c532034d0fa806616ea0a398d98349e" name="a4c532034d0fa806616ea0a398d98349e"></a>
+enum vreg_voltage&#160;</td><td class="memItemRight" valign="bottom"><b>saved_voltage</b> = VREG_VOLTAGE_DEFAULT</td></tr>
+<tr class="separator:a4c532034d0fa806616ea0a398d98349e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad72af747f4769d3277298256e84b1836" id="r_ad72af747f4769d3277298256e84b1836"><td class="memItemLeft" align="right" valign="top"><a id="ad72af747f4769d3277298256e84b1836" name="ad72af747f4769d3277298256e84b1836"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_clock_reduced</b> = false</td></tr>
+<tr class="separator:ad72af747f4769d3277298256e84b1836"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af02486516a82f0a45b486de83bfd6ac3" id="r_af02486516a82f0a45b486de83bfd6ac3"><td class="memItemLeft" align="right" valign="top"><a id="af02486516a82f0a45b486de83bfd6ac3" name="af02486516a82f0a45b486de83bfd6ac3"></a>
 dormant_source_t&#160;</td><td class="memItemRight" valign="bottom"><b>dormant_source</b> = DORMANT_SOURCE_ROSC</td></tr>
 <tr class="separator:af02486516a82f0a45b486de83bfd6ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -378,6 +389,32 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 <p>Returns true if processing is possible in the current sleep mode. </p>
 
 <p>Implements <a class="el" href="classlow__power_1_1ArduinoLowPowerCommon.html#ab218c6bfecd64dd50450ac9a2d3c7b9c">low_power::ArduinoLowPowerCommon</a>.</p>
+
+</div>
+</div>
+<a id="a803b6916d6b411ab9c3095817c9a3a15" name="a803b6916d6b411ab9c3095817c9a3a15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a803b6916d6b411ab9c3095817c9a3a15">&#9670;&#160;</a></span>lowest_sys_clock_khz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t low_power::ArduinoLowPowerRP2040::lowest_sys_clock_khz </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Lowest system clock (in kHz) the PLL can generate (&gt;= 15.3 MHz with the SDK's 750 MHz minimum VCO frequency) </p>
 
 </div>
 </div>

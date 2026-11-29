@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['restore_5fclock_5fstate_0',['restore_clock_state',['../classlow__power_1_1ArduinoLowPowerRP2040.html#a2fa63b57139bd0826b5056251f77cea0',1,'low_power::ArduinoLowPowerRP2040']]]
+  ['process_0',['process',['../classlow__power_1_1ArduinoLowPowerCommon.html#a443ef48c92c0ce21eb55ea2a6e375f17',1,'low_power::ArduinoLowPowerCommon']]],
+  ['processwatchdogcycle_1',['processWatchdogCycle',['../classlow__power_1_1ArduinoLowPowerATTiny.html#a2de6aba1a0a7913005cb70a9d7bf8fc9',1,'low_power::ArduinoLowPowerATTiny']]]
 ];
