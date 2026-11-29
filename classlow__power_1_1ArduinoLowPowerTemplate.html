@@ -82,7 +82,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Low Power Management for TBD.  
+<p>Template for the implementation of a new architecture: it is not included by <a class="el" href="LowPower_8h_source.html">LowPower.h</a>.  
  <a href="classlow__power_1_1ArduinoLowPowerTemplate.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="LowPowerDRAFT_8h_source.html">LowPowerDRAFT.h</a>&gt;</code></p>
@@ -91,7 +91,7 @@ Inheritance diagram for low_power::ArduinoLowPowerTemplate:</div>
 <div class="dyncontent">
 <div class="center"><img src="classlow__power_1_1ArduinoLowPowerTemplate__inherit__graph.png" border="0" usemap="#alow__power_1_1ArduinoLowPowerTemplate_inherit__map" alt="Inheritance graph"/></div>
 <map name="alow__power_1_1ArduinoLowPowerTemplate_inherit__map" id="alow__power_1_1ArduinoLowPowerTemplate_inherit__map">
-<area shape="rect" title="Low Power Management for TBD." alt="" coords="5,98,221,143"/>
+<area shape="rect" title="Template for the implementation of a new architecture: it is not included by LowPower...." alt="" coords="5,98,221,143"/>
 <area shape="rect" href="classlow__power_1_1ArduinoLowPowerCommon.html" title="Common API for power saving modes for different processor architectures." alt="" coords="5,5,221,50"/>
 <area shape="poly" title=" " alt="" coords="115,64,115,99,111,97,111,68"/>
 </map>
@@ -117,9 +117,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab684c13a609345275044b72e51d10848" id="r_ab684c13a609345275044b72e51d10848"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#ab684c13a609345275044b72e51d10848">clear</a> ()</td></tr>
 <tr class="memdesc:ab684c13a609345275044b72e51d10848"><td class="mdescLeft">&#160;</td><td class="mdescRight">reset the processing  <br /></td></tr>
 <tr class="separator:ab684c13a609345275044b72e51d10848"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8a01cf921fe08a3e5437cfa1a5714c92" id="r_a8a01cf921fe08a3e5437cfa1a5714c92"><td class="memItemLeft" align="right" valign="top"><a id="a8a01cf921fe08a3e5437cfa1a5714c92" name="a8a01cf921fe08a3e5437cfa1a5714c92"></a>
-virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>sleepFor</b> (uint32_t time, time_unit_t time_unit_type)</td></tr>
-<tr class="memdesc:a8a01cf921fe08a3e5437cfa1a5714c92"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets mc into sleep mode to sleep for indicated millis <br /></td></tr>
+<tr class="memitem:a8a01cf921fe08a3e5437cfa1a5714c92" id="r_a8a01cf921fe08a3e5437cfa1a5714c92"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlow__power_1_1ArduinoLowPowerCommon.html#a8a01cf921fe08a3e5437cfa1a5714c92">sleepFor</a> (uint32_t time, time_unit_t time_unit_type)</td></tr>
 <tr class="separator:a8a01cf921fe08a3e5437cfa1a5714c92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf30eb9a9dd61492140ad266ead5a82e" id="r_aaf30eb9a9dd61492140ad266ead5a82e"><td class="memItemLeft" align="right" valign="top"><a id="aaf30eb9a9dd61492140ad266ead5a82e" name="aaf30eb9a9dd61492140ad266ead5a82e"></a>
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>setActive</b> (bool flag)</td></tr>
@@ -156,21 +154,28 @@ Protected Member Functions</h2></td></tr>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>updateTimeout</b> ()</td></tr>
 <tr class="memdesc:a6a7ac84002449dffef1cff56294a0a2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a new active period; no timeout if no active time is defined. <br /></td></tr>
 <tr class="separator:a6a7ac84002449dffef1cff56294a0a2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef54a1dbe0cf5be896810a546b62da8c" id="r_aef54a1dbe0cf5be896810a546b62da8c"><td class="memItemLeft" align="right" valign="top"><a id="aef54a1dbe0cf5be896810a546b62da8c" name="aef54a1dbe0cf5be896810a546b62da8c"></a>
-uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>toUs</b> (uint32_t time, time_unit_t time_unit)</td></tr>
-<tr class="separator:aef54a1dbe0cf5be896810a546b62da8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01ec58761d5bf955408eac8e3df2d746" id="r_a01ec58761d5bf955408eac8e3df2d746"><td class="memItemLeft" align="right" valign="top"><a id="a01ec58761d5bf955408eac8e3df2d746" name="a01ec58761d5bf955408eac8e3df2d746"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>toUs</b> (uint32_t time, time_unit_t time_unit)</td></tr>
+<tr class="memdesc:a01ec58761d5bf955408eac8e3df2d746"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts to microseconds (64 bit, so that long times do not overflow) <br /></td></tr>
+<tr class="separator:a01ec58761d5bf955408eac8e3df2d746"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
+<tr class="memitem:ab3f0aef7d3d34b68e9bea2e70ae1ccbf" id="r_ab3f0aef7d3d34b68e9bea2e70ae1ccbf"><td class="memItemLeft" align="right" valign="top"><a id="ab3f0aef7d3d34b68e9bea2e70ae1ccbf" name="ab3f0aef7d3d34b68e9bea2e70ae1ccbf"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_time_us</b> = 0</td></tr>
+<tr class="separator:ab3f0aef7d3d34b68e9bea2e70ae1ccbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab307021c3cddbf8a70a391d4015cf6cb" id="r_ab307021c3cddbf8a70a391d4015cf6cb"><td class="memItemLeft" align="right" valign="top"><a id="ab307021c3cddbf8a70a391d4015cf6cb" name="ab307021c3cddbf8a70a391d4015cf6cb"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_active</b> = true</td></tr>
 <tr class="separator:ab307021c3cddbf8a70a391d4015cf6cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38001ffdfdd1a72c48f13d30b53c39d9" id="r_a38001ffdfdd1a72c48f13d30b53c39d9"><td class="memItemLeft" align="right" valign="top"><a id="a38001ffdfdd1a72c48f13d30b53c39d9" name="a38001ffdfdd1a72c48f13d30b53c39d9"></a>
-uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timeout_end_ms</b> = 0</td></tr>
-<tr class="separator:a38001ffdfdd1a72c48f13d30b53c39d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15c4e602755ea615bbe61be60116db79" id="r_a15c4e602755ea615bbe61be60116db79"><td class="memItemLeft" align="right" valign="top"><a id="a15c4e602755ea615bbe61be60116db79" name="a15c4e602755ea615bbe61be60116db79"></a>
-uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timeout_us</b> = 0</td></tr>
-<tr class="separator:a15c4e602755ea615bbe61be60116db79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d9a9fadb10226f4fad14966cd77fda1" id="r_a8d9a9fadb10226f4fad14966cd77fda1"><td class="memItemLeft" align="right" valign="top"><a id="a8d9a9fadb10226f4fad14966cd77fda1" name="a8d9a9fadb10226f4fad14966cd77fda1"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>timeout_start_ms</b> = 0</td></tr>
+<tr class="separator:a8d9a9fadb10226f4fad14966cd77fda1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9270cda0aa2e4f20f74b39dda5ecf75" id="r_ab9270cda0aa2e4f20f74b39dda5ecf75"><td class="memItemLeft" align="right" valign="top"><a id="ab9270cda0aa2e4f20f74b39dda5ecf75" name="ab9270cda0aa2e4f20f74b39dda5ecf75"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_timeout_active</b> = false</td></tr>
+<tr class="separator:ab9270cda0aa2e4f20f74b39dda5ecf75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aa25244ed00b8bec55e1aaae0cb0d38" id="r_a0aa25244ed00b8bec55e1aaae0cb0d38"><td class="memItemLeft" align="right" valign="top"><a id="a0aa25244ed00b8bec55e1aaae0cb0d38" name="a0aa25244ed00b8bec55e1aaae0cb0d38"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>timeout_us</b> = 0</td></tr>
+<tr class="separator:a0aa25244ed00b8bec55e1aaae0cb0d38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad6c5f7bab0a07a690d8130d5e1fa8a9f" id="r_ad6c5f7bab0a07a690d8130d5e1fa8a9f"><td class="memItemLeft" align="right" valign="top"><a id="ad6c5f7bab0a07a690d8130d5e1fa8a9f" name="ad6c5f7bab0a07a690d8130d5e1fa8a9f"></a>
 time_unit_t&#160;</td><td class="memItemRight" valign="bottom"><b>time_unit</b> = time_unit_t::ms</td></tr>
 <tr class="separator:ad6c5f7bab0a07a690d8130d5e1fa8a9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -179,7 +184,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 <tr class="separator:a36573d35ac94427694cdfa307f6b1555"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Low Power Management for TBD. </p>
+<div class="textblock"><p>Template for the implementation of a new architecture: it is not included by <a class="el" href="LowPower_8h_source.html">LowPower.h</a>. </p>
 <dl class="section author"><dt>Author</dt><dd>Phil Schatzmann </dd></dl>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a7e807c9096496f9cfca01a80e960868c" name="a7e807c9096496f9cfca01a80e960868c"></a>
@@ -378,6 +383,43 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 <p>sets processor into sleep mode </p>
 
 <p>Implements <a class="el" href="classlow__power_1_1ArduinoLowPowerCommon.html#a25f7379154aada3b0756f4c4a646073b">low_power::ArduinoLowPowerCommon</a>.</p>
+
+</div>
+</div>
+<a id="a8a01cf921fe08a3e5437cfa1a5714c92" name="a8a01cf921fe08a3e5437cfa1a5714c92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a01cf921fe08a3e5437cfa1a5714c92">&#9670;&#160;</a></span>sleepFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool low_power::ArduinoLowPowerCommon::sleepFor </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>time</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">time_unit_t&#160;</td>
+          <td class="paramname"><em>time_unit_type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Sets the processor into sleep mode for the indicated time. Returns false if the sleep time is not supported or if the processor could not sleep </p>
 
 </div>
 </div>

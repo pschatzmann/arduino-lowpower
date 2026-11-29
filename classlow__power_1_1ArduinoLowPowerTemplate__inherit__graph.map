@@ -1,5 +1,5 @@
 <map id="low_power::ArduinoLowPowerTemplate" name="low_power::ArduinoLowPowerTemplate">
-<area shape="rect" id="Node000001" title="Low Power Management for TBD." alt="" coords="5,98,221,143"/>
+<area shape="rect" id="Node000001" title="Template for the implementation of a new architecture: it is not included by LowPower...." alt="" coords="5,98,221,143"/>
 <area shape="rect" id="Node000002" href="$classlow__power_1_1ArduinoLowPowerCommon.html" title="Common API for power saving modes for different processor architectures." alt="" coords="5,5,221,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,64,115,99,111,97,111,68"/>
 </map>

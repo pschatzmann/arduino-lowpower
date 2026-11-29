@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>LowPower: Main Page</title>
+<title>LowPower: Low Power Library</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -68,10 +68,68 @@ $(function() {
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">LowPower Documentation</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">Low Power Library </div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_README"></a> <a href="https://www.arduino.cc/reference/en/libraries/"><img src="https://img.shields.io/badge/Arduino-Library-blue.svg" alt="Arduino Library" style="pointer-events: none;" class="inline"/></a> <a href="https://pschatzmann.github.io/arduino-lowpower/"><img src="https://img.shields.io/badge/API-Documentation-blue.svg" alt="Documentation" style="pointer-events: none;" class="inline"/></a> [<img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" style="pointer-events: none;" class="inline"/>](LICENSE)</p>
+<p>If you want to process sensor readings powered by batteries it is critical that the power usage is minimized to extend the battery life. This can be achieved by different means (e.g. reducing the cpu speed, adjusting the voltage) or by sleeping the processor.</p>
+<p>This library allows the use of the low power features for the following architechtures:</p>
+<ul>
+<li>ESP32</li>
+<li>ESP8266</li>
+<li>RP2040</li>
+<li>SAMD</li>
+<li>AVR: ATTiny and ATmega (e.g. Arduino Nano, Uno)</li>
+</ul>
+<p>We support the sleep modes lightSleep and deepSleep: The difference between them is the power saving and wakeup time.</p>
+<p>The <a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerCommon.html">common API</a> supports the definition of</p>
+<ul>
+<li>the sleep mode</li>
+<li>the active time</li>
+<li>the sleep period</li>
+<li>wakup pins</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md1"></a>
+Example</h1>
+<p>Here is an example that sets the processor into deep-sleep after 2 seconds of activity and let's it wake up by setting gpio pin 4 to active.</p>
+<div class="fragment"><div class="line"> ++</div>
+<div class="line"><span class="preprocessor">#include &quot;LowPower.h&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> setup() {</div>
+<div class="line">  Serial.begin(115200);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// setup low power definition</span></div>
+<div class="line">  LowPower.setActiveTime(4, time_unit_t::sec);</div>
+<div class="line">  LowPower.setSleepMode(sleep_mode_enum_t::deepSleep);</div>
+<div class="line">  LowPower.addWakeupPin(1, pin_change_t::on_high);</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> loop() {</div>
+<div class="line">  Serial.print(<span class="stringliteral">&quot;loop running for 4 sec&quot;</span>);</div>
+<div class="line">  LowPower.process();</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Further examples can be found [here](examples).</p>
+<h1><a class="anchor" id="autotoc_md2"></a>
+Documentaion</h1>
+<p>There is a <a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerCommon.html">common API</a>: however each architecture might support some specific additional methods to fine tune the processing:</p>
+<ul>
+<li><a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerRP2040.html">RP2040</a></li>
+<li><a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP32.html">ESP32</a></li>
+<li><a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP8266.html">ESP8266</a></li>
+<li><a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerSAMD.html">SAMD</a></li>
+<li><a href="https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerATTiny.html">AVR (ATTiny, ATmega)</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md3"></a>
+Project Status</h1>
+<p>The project is compiling w/o errors, <a href="https://github.com/pschatzmann/arduino-lowpower/wiki/Testing-Status">but not all functionality has been tested</a>. Any help and feedback is welcome!</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
+Installation in Arduino</h1>
+<p>You can download the library as zip and call include Library -&gt; zip library. Or you can git clone this project into the Arduino libraries folder e.g. with</p>
+<div class="fragment"><div class="line">cd  ~/Documents/Arduino/libraries</div>
+<div class="line">git clone https://github.com/pschatzmann/arduino-lowpower.git</div>
+</div><!-- fragment --><p>I recommend to use git because you can easily update to the latest version just by executing the <code>git pull</code> command in the project folder. </p>
+</div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

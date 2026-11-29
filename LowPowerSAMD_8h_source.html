@@ -96,98 +96,114 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordtype">bool</span> rc = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">switch</span> (sleep_mode) {</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::lightSleep:</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        samd.sleep(sleep_time_us / 1000);</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        rc = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::deepSleep:</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        samd.deepSleep(sleep_time_us / 1000);</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        rc = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::modemSleep:</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::noSleep:</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        delay(sleep_time_us / 1000);</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        rc = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="comment">// no sleep time: sleep until a wakeup pin fires</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">if</span> (sleep_time_us == 0)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>          samd.sleep();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>          samd.sleep(<a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a0809e95ded9e348321bfc2840e41d9ff">sleepTimeMs</a>());</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        rc = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::deepSleep:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordflow">if</span> (sleep_time_us == 0)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>          samd.deepSleep();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>          samd.deepSleep(<a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a0809e95ded9e348321bfc2840e41d9ff">sleepTimeMs</a>());</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        rc = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">return</span> rc;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::modemSleep:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::noSleep:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        delay(sleep_time_us / 1000);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        rc = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> rc;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  }</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">   41</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">setSleepTime</a>(uint32_t time, time_unit_t time_unit_type)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    sleep_time_us = (toUs(time, time_unit_type));</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">   48</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">setSleepTime</a>(uint32_t time, time_unit_t time_unit_type)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    sleep_time_us = (<a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerCommon.html#a01ec58761d5bf955408eac8e3df2d746">toUs</a>(time, time_unit_type));</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  }</div>
 </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">   46</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">addWakeupPin</a>(<span class="keywordtype">int</span> pin, pin_change_t change_type)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    samd.attachInterruptWakeup(pin, callback, toMode(change_type));</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">   53</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">addWakeupPin</a>(<span class="keywordtype">int</span> pin, pin_change_t change_type)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    samd.attachInterruptWakeup(pin, callback, toMode(change_type));</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  }</div>
 </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">   51</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">clear</a>() {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerCommon.html#ac3bbe508f285c9c57f14d5941c733967">ArduinoLowPowerCommon::clear</a>();</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    samd.detachAdcInterrupt();</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    sleep_time_us = 0;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">   58</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">clear</a>() {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerCommon.html#ac3bbe508f285c9c57f14d5941c733967">ArduinoLowPowerCommon::clear</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    sleep_time_us = 0;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  }</div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  </div>
-<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">   57</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">isProcessingOnSleep</a>(sleep_mode_enum_t sleep_mode) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">bool</span> result = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">switch</span> (sleep_mode) {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::modemSleep:</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        result = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::noSleep:</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        result = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::lightSleep:</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  </div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">   63</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">isProcessingOnSleep</a>(sleep_mode_enum_t sleep_mode) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">bool</span> result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">switch</span> (sleep_mode) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::modemSleep:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        result = <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::deepSleep:</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::noSleep:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        result = <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::lightSleep:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      <span class="keywordflow">case</span> sleep_mode_enum_t::deepSleep:</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  }</div>
 </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  uint32_t sleep_time_us = 0;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  ArduinoLowPowerClass samd;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> callback() {}</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  PinStatus toMode(pin_change_t ct) {</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">switch</span> (ct) {</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      <span class="keywordflow">case</span> pin_change_t::on_high:</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> RISING;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>      <span class="keywordflow">case</span> pin_change_t::on_low:</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> FALLING;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>      <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordflow">return</span> CHANGE;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    }</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>};</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  uint64_t sleep_time_us = 0;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  ArduinoLowPowerClass samd;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> callback() {}</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a0809e95ded9e348321bfc2840e41d9ff">   89</a></span>  uint32_t <a class="code hl_function" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a0809e95ded9e348321bfc2840e41d9ff">sleepTimeMs</a>() {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    uint64_t ms = (sleep_time_us + 999) / 1000;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">if</span> (ms &lt; 1000) ms = 1000;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">return</span> (uint32_t)ms;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  }</div>
 </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">static</span> ArduinoLowPowerSAMD LowPower;</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>}  <span class="comment">// namespace low_power</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  irq_mode toMode(pin_change_t ct) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">switch</span> (ct) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>      <span class="keywordflow">case</span> pin_change_t::on_high:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span> RISING;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      <span class="keywordflow">case</span> pin_change_t::on_low:</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">return</span> FALLING;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">return</span> CHANGE;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>};</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="keyword">static</span> ArduinoLowPowerSAMD LowPower;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>}  <span class="comment">// namespace low_power</span></div>
 <div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerCommon_html"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerCommon.html">low_power::ArduinoLowPowerCommon</a></div><div class="ttdoc">Common API for power saving modes for different processor architectures.</div><div class="ttdef"><b>Definition</b> LowPowerCommon.h:33</div></div>
-<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerCommon_html_ac3bbe508f285c9c57f14d5941c733967"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerCommon.html#ac3bbe508f285c9c57f14d5941c733967">low_power::ArduinoLowPowerCommon::clear</a></div><div class="ttdeci">virtual void clear()</div><div class="ttdoc">reset the processing</div><div class="ttdef"><b>Definition</b> LowPowerCommon.h:122</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerCommon_html_a01ec58761d5bf955408eac8e3df2d746"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerCommon.html#a01ec58761d5bf955408eac8e3df2d746">low_power::ArduinoLowPowerCommon::toUs</a></div><div class="ttdeci">uint64_t toUs(uint32_t time, time_unit_t time_unit)</div><div class="ttdoc">Converts to microseconds (64 bit, so that long times do not overflow)</div><div class="ttdef"><b>Definition</b> LowPowerCommon.h:148</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerCommon_html_ac3bbe508f285c9c57f14d5941c733967"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerCommon.html#ac3bbe508f285c9c57f14d5941c733967">low_power::ArduinoLowPowerCommon::clear</a></div><div class="ttdeci">virtual void clear()</div><div class="ttdoc">reset the processing</div><div class="ttdef"><b>Definition</b> LowPowerCommon.h:124</div></div>
 <div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html">low_power::ArduinoLowPowerSAMD</a></div><div class="ttdoc">Low Power Management for SAMD. Depends on RTCZero!</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:15</div></div>
-<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_a397f40e653076d2ccff79a9b6bee8f10"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">low_power::ArduinoLowPowerSAMD::isProcessingOnSleep</a></div><div class="ttdeci">bool isProcessingOnSleep(sleep_mode_enum_t sleep_mode)</div><div class="ttdoc">Returns true if processing is possible in the current sleep mode.</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:57</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_a0809e95ded9e348321bfc2840e41d9ff"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#a0809e95ded9e348321bfc2840e41d9ff">low_power::ArduinoLowPowerSAMD::sleepTimeMs</a></div><div class="ttdeci">uint32_t sleepTimeMs()</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:89</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_a397f40e653076d2ccff79a9b6bee8f10"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">low_power::ArduinoLowPowerSAMD::isProcessingOnSleep</a></div><div class="ttdeci">bool isProcessingOnSleep(sleep_mode_enum_t sleep_mode)</div><div class="ttdoc">Returns true if processing is possible in the current sleep mode.</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:63</div></div>
 <div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_a8bbbb651ddde9665431aafdd6dd83b7c"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#a8bbbb651ddde9665431aafdd6dd83b7c">low_power::ArduinoLowPowerSAMD::sleep</a></div><div class="ttdeci">bool sleep(void) override</div><div class="ttdoc">sets processor into sleep mode</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:18</div></div>
-<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_a91d6c2079c95723d96c7b5b4a30b8ccf"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">low_power::ArduinoLowPowerSAMD::setSleepTime</a></div><div class="ttdeci">bool setSleepTime(uint32_t time, time_unit_t time_unit_type) override</div><div class="ttdoc">Defines the sleep time.</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:41</div></div>
-<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_aa3e77d1505f4ae7e51c70770c2c764ff"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">low_power::ArduinoLowPowerSAMD::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">reset the processing</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:51</div></div>
-<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_af5df00643f0ecb5a785034984e93fd3d"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">low_power::ArduinoLowPowerSAMD::addWakeupPin</a></div><div class="ttdeci">bool addWakeupPin(int pin, pin_change_t change_type) override</div><div class="ttdoc">Defines the wakup pin.</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:46</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_a91d6c2079c95723d96c7b5b4a30b8ccf"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">low_power::ArduinoLowPowerSAMD::setSleepTime</a></div><div class="ttdeci">bool setSleepTime(uint32_t time, time_unit_t time_unit_type) override</div><div class="ttdoc">Defines the sleep time.</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:48</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_aa3e77d1505f4ae7e51c70770c2c764ff"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">low_power::ArduinoLowPowerSAMD::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">reset the processing</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:58</div></div>
+<div class="ttc" id="aclasslow__power_1_1ArduinoLowPowerSAMD_html_af5df00643f0ecb5a785034984e93fd3d"><div class="ttname"><a href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">low_power::ArduinoLowPowerSAMD::addWakeupPin</a></div><div class="ttdeci">bool addWakeupPin(int pin, pin_change_t change_type) override</div><div class="ttdoc">Defines the wakup pin.</div><div class="ttdef"><b>Definition</b> LowPowerSAMD.h:53</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
