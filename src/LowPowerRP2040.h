@@ -4,6 +4,9 @@
 #include "drivers/rp2040/pico_sleep.h"
 #include "drivers/rp2040/pico_rosc.h"
 #include "hardware/vreg.h"
+#include "hardware/clocks.h"
+#include "hardware/structs/scb.h"
+#include "pico/runtime_init.h"
 #include "vector"
 
 namespace low_power {
@@ -54,33 +57,44 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
     bool rc = false;
     switch (sleep_mode) {
       case sleep_mode_enum_t::deepSleep: {
-        // use wakup pins
+        if (wakeup_pins.size() > 1) {
+          LP_LOG("Error: only 1 wakeup pin is supported");
+          return false;
+        }
+        if (wakeup_pins.size() > 0 && sleep_time_us > 0) {
+          LP_LOG("Error: deepSleep supports either a wakeup pin or a sleep time");
+          return false;
+        }
         if (wakeup_pins.size() > 0) {
-          if (wakeup_pins.size() > 1) {
-            LP_LOG("Error: only 1 wakeup pin is supported");
-            return false;
-          }
+          // use wakeup pin: dormant mode
+          LP_LOG("sleep_goto_dormant_until_pin");
+          ClockState state = save_clock_state();
+          sleep_run_from_dormant_source(dormant_source);
           if (wakeup_pins[0].change_type == pin_change_t::on_high) {
-            LP_LOG("sleep_goto_dormant_until_edge_high start");
             sleep_goto_dormant_until_edge_high(wakeup_pins[0].pin);
           } else {
-            LP_LOG("sleep_goto_dormant_until_edge_low start");
             sleep_goto_dormant_until_edge_low(wakeup_pins[0].pin);
           }
+          // back from dormant state
+          restore_clock_state(state);
+          LP_LOG("sleep_goto_dormant_until_pin: ended");
+          if (is_restart) rp2040.reboot();
         } else if (sleep_time_us > 0) {
           // use time to sleep
+          ClockState state = save_clock_state();
           sleep_run_from_xosc();
-          LP_LOG("sleep_goto_sleep_for");
           sleep_goto_sleep_for(sleep_time_us / 1000, timer_cb);
-          // back from dormant state
-          rosc_enable();
+          // back from sleep
+          restore_clock_state(state);
           LP_LOG("sleep_goto_sleep_for: ended");
           if (is_restart) rp2040.reboot();
-
         } else {
-          // no wakeup !
+          // no wakeup source: sleep until any interrupt
           LP_LOG("processor_deep_sleep");
+          ClockState state = save_clock_state();
           processor_deep_sleep();
+          __wfi();
+          restore_clock_state(state);
           if (is_restart) rp2040.reboot();
         }
         return true;
@@ -102,35 +116,12 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
         }
       } break;
 
-      case sleep_mode_enum_t::deepSleep: {
-        // use wakup pins
-        if (wakeup_pins.size() > 0) {
-          if (wakeup_pins.size() > 1) return false;
-          if (wakeup_pins[0].change_type == pin_change_t::on_high) {
-            sleep_goto_dormant_until_edge_high(wakeup_pins[0].pin);
-          } else {
-            sleep_goto_dormant_until_edge_low(wakeup_pins[0].pin);
-          }
-        } else if (sleep_time_us > 0) {
-          // use time to sleep
-          sleep_goto_sleep_for(sleep_time_us / 1000, timer_cb);
-          if (is_restart) rp2040.reboot();
-
-        } else {
-          // no wakeup !
-          processor_deep_sleep();
-          if (is_restart) rp2040.reboot();
-        }
-        return true;
-      }
-
       case sleep_mode_enum_t::modemSleep:
         delay(sleep_time_us / 1000);
         return true;
 
       case sleep_mode_enum_t::noSleep:
         delay(sleep_time_us / 1000);
-        light_sleep_end();        
         return true;
     }
 
@@ -139,12 +130,24 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
 
   bool setSleepTime(uint32_t time, time_unit_t time_unit_type) override {
     sleep_time_us = toUs(time, time_unit_type);
+    // deepSleep supports only one wakeup source: pin or timer
+    if (sleep_mode == sleep_mode_enum_t::deepSleep && wakeup_pins.size() > 0 &&
+        sleep_time_us > 0) {
+      LP_LOG("Error: deepSleep supports either a wakeup pin or a sleep time");
+      return false;
+    }
     return true;
   }
 
   bool addWakeupPin(int pin, pin_change_t change_type) override {
     PinChangeDef pin_change_def{pin, change_type};
     wakeup_pins.push_back(pin_change_def);
+    // deepSleep supports only one wakeup pin and no additional timer
+    if (sleep_mode == sleep_mode_enum_t::deepSleep &&
+        (wakeup_pins.size() > 1 || sleep_time_us > 0)) {
+      LP_LOG("Error: deepSleep supports only one wakeup pin and no sleep time");
+      return false;
+    }
     return true;
   }
 
@@ -175,7 +178,28 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
   int timer_update_delay = 2;
   dormant_source_t dormant_source = DORMANT_SOURCE_ROSC; //DORMANT_SOURCE_XOSC;
 
+  struct ClockState {
+    uint32_t scr;
+    uint32_t sleep_en0;
+    uint32_t sleep_en1;
+  };
+
   static void timer_cb(unsigned int) {}
+
+  ClockState save_clock_state() {
+    return ClockState{scb_hw->scr, clocks_hw->sleep_en0, clocks_hw->sleep_en1};
+  }
+
+  /// Restores the clocks after dormant / deep sleep (PLLs, USB, sys clock)
+  void restore_clock_state(const ClockState &state) {
+    rosc_enable();
+    scb_hw->scr = state.scr;  // clears SLEEPDEEP
+    clocks_hw->sleep_en0 = state.sleep_en0;
+    clocks_hw->sleep_en1 = state.sleep_en1;
+    clocks_init();  // restarts xosc, PLLs and the USB clock
+    set_sys_clock_khz(F_CPU / 1000, false);
+    delay(timer_update_delay);
+  }
 
   static void interrupt_cb() {
     selfArduinoLowPowerRP2040->is_wait_for_pin = false;
@@ -211,7 +235,7 @@ class ArduinoLowPowerRP2040 : public ArduinoLowPowerCommon {
                                           // seetime_unit_t::ms pretty stable
   }
   void light_sleep_end() {
-    LP_LOG("light_sleep_begin");
+    LP_LOG("light_sleep_end");
     if (is_restart) rp2040.reboot();
     vreg_set_voltage(
         VREG_VOLTAGE_DEFAULT);  // corresponds to 1.10V, not sure if

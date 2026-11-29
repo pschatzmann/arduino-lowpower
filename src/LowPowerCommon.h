@@ -54,17 +54,15 @@ class ArduinoLowPowerCommon {
   /// Defines the active time
   virtual void setActiveTime(uint32_t time, time_unit_t time_unit_type) {
     timeout_us = toUs(time, time_unit_type);
-    is_active = true;
     char msg[80];
     sprintf(msg, "timeout %lu us", (unsigned long)timeout_us);
     LP_LOG(msg);
-    timeout_end_ms = millis() + (timeout_us / 1000);
+    updateTimeout();
   }
 
   /// Checks if we should be active (not sleeping) considering the defined setActiveTime()
   virtual bool isActive() {
     if (timeout_end_ms > 0 && millis() > timeout_end_ms) {
-      LP_LOG("timed out");
       LP_LOG("timed out");
       return false;
     }
@@ -88,8 +86,8 @@ class ArduinoLowPowerCommon {
     if (isActive()) return;
     // sleep processor
     sleep();
-    // after wakeup: recalculate next timeout
-    setActiveTime(timeout_us, time_unit_t::us);
+    // after wakeup: recalculate next timeout (keeps is_active unchanged)
+    updateTimeout();
   }
 
   /// Returns true if processing is possible in the current sleep mode
@@ -125,16 +123,21 @@ class ArduinoLowPowerCommon {
     sleep_mode = sleep_mode_enum_t::deepSleep;
     time_unit = time_unit_t::ms;
     timeout_us = 0;
-    timeout_end_ms = 0; 
-    is_active = false;
+    timeout_end_ms = 0;
+    is_active = true;
   }
 
  protected:
-  bool is_active = false;
+  bool is_active = true;
   uint32_t timeout_end_ms = 0;
   uint32_t timeout_us = 0;
   time_unit_t time_unit = time_unit_t::ms;
   sleep_mode_enum_t sleep_mode = sleep_mode_enum_t::deepSleep;
+
+  /// Starts a new active period; no timeout if no active time is defined
+  void updateTimeout() {
+    timeout_end_ms = timeout_us > 0 ? millis() + (timeout_us / 1000) : 0;
+  }
 
   uint32_t toUs(uint32_t time, time_unit_t time_unit) {
     switch (time_unit) {
