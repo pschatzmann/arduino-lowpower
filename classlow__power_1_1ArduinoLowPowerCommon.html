@@ -91,19 +91,21 @@ Inheritance diagram for low_power::ArduinoLowPowerCommon:</div>
 <div class="dyncontent">
 <div class="center"><img src="classlow__power_1_1ArduinoLowPowerCommon__inherit__graph.png" border="0" usemap="#alow__power_1_1ArduinoLowPowerCommon_inherit__map" alt="Inheritance graph"/></div>
 <map name="alow__power_1_1ArduinoLowPowerCommon_inherit__map" id="alow__power_1_1ArduinoLowPowerCommon_inherit__map">
-<area shape="rect" title="Common API for power saving modes for different processor architectures." alt="" coords="5,179,221,223"/>
+<area shape="rect" title="Common API for power saving modes for different processor architectures." alt="" coords="5,213,221,258"/>
 <area shape="rect" href="classlow__power_1_1ArduinoLowPowerATTiny.html" title="Low Power Management for ATTiny:" alt="" coords="289,5,504,50"/>
-<area shape="poly" title=" " alt="" coords="141,165,196,111,231,84,267,60,297,49,293,52,270,65,234,88,200,115,145,169"/>
-<area shape="rect" href="classlow__power_1_1ArduinoLowPowerESP32.html" title="Low Power Management for ESP32:" alt="" coords="289,75,504,119"/>
-<area shape="poly" title=" " alt="" coords="173,169,268,129,307,119,302,121,270,134,176,174"/>
-<area shape="rect" href="classlow__power_1_1ArduinoLowPowerESP8266.html" title="Low Power Management for ESP8266." alt="" coords="289,144,504,189"/>
-<area shape="poly" title=" " alt="" coords="235,183,291,178,286,181,237,188"/>
-<area shape="rect" href="classlow__power_1_1ArduinoLowPowerRP2040.html" title="Low Power Management for RP2040: In lightSleep we just reduce the processor system clock and voltage...." alt="" coords="289,213,504,258"/>
-<area shape="poly" title=" " alt="" coords="236,213,291,222,286,223,237,219"/>
-<area shape="rect" href="classlow__power_1_1ArduinoLowPowerSAMD.html" title="Low Power Management for SAMD. Depends on RTCZero!" alt="" coords="269,282,524,310"/>
-<area shape="poly" title=" " alt="" coords="171,228,219,249,269,268,312,281,307,282,268,273,217,254,171,233"/>
-<area shape="rect" href="classlow__power_1_1ArduinoLowPowerTemplate.html" title="Template for the implementation of a new architecture: it is not included by LowPower...." alt="" coords="289,333,504,378"/>
-<area shape="poly" title=" " alt="" coords="149,231,204,277,270,319,299,333,294,333,267,323,201,281,148,237"/>
+<area shape="poly" title=" " alt="" coords="134,199,189,128,226,91,267,60,293,49,290,52,270,65,229,95,193,132,139,202"/>
+<area shape="rect" href="classlow__power_1_1ArduinoLowPowerDesktop.html" title="Dummy low power implementation for the desktop (e.g. the Arduino&#45;Emulator), so that sketches compile ..." alt="" coords="289,75,504,119"/>
+<area shape="poly" title=" " alt="" coords="152,201,206,164,268,129,301,118,297,122,270,134,209,168,156,205"/>
+<area shape="rect" href="classlow__power_1_1ArduinoLowPowerESP32.html" title="Low Power Management for ESP32:" alt="" coords="289,144,504,189"/>
+<area shape="poly" title=" " alt="" coords="221,207,304,188,300,191,223,211"/>
+<area shape="rect" href="classlow__power_1_1ArduinoLowPowerESP8266.html" title="Low Power Management for ESP8266." alt="" coords="289,213,504,258"/>
+<area shape="poly" title=" " alt="" coords="236,233,291,235,286,237,237,238"/>
+<area shape="rect" href="classlow__power_1_1ArduinoLowPowerRP2040.html" title="Low Power Management for RP2040: In lightSleep we just reduce the processor system clock and voltage...." alt="" coords="289,283,504,327"/>
+<area shape="poly" title=" " alt="" coords="222,260,305,281,300,283,222,265"/>
+<area shape="rect" href="classlow__power_1_1ArduinoLowPowerSAMD.html" title="Low Power Management for SAMD. Depends on RTCZero!" alt="" coords="269,351,524,379"/>
+<area shape="poly" title=" " alt="" coords="153,265,207,304,270,337,304,350,299,351,268,342,204,308,152,271"/>
+<area shape="rect" href="classlow__power_1_1ArduinoLowPowerTemplate.html" title="Template for the implementation of a new architecture: it is not included by LowPower...." alt="" coords="289,403,504,447"/>
+<area shape="poly" title=" " alt="" coords="141,268,197,330,232,361,270,388,296,402,290,402,267,393,228,366,193,334,139,273"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -230,7 +232,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 
 <p>Defines the wakup pin. </p>
 
-<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#a80ee575ae9e82518bafa88852593fffe">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a7e807c9096496f9cfca01a80e960868c">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#af949eaa74ff927c87ab4cffd21588887">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#aff4325c8f04ddb25bb167da4245604c0">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#ae9f0f6bd9237b6424b25481c93b9382f">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">low_power::ArduinoLowPowerSAMD</a>.</p>
+<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#a80ee575ae9e82518bafa88852593fffe">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerDesktop.html#afeab0b2b41bf7e4a10d2ab3aa3ce24a0">low_power::ArduinoLowPowerDesktop</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a7e807c9096496f9cfca01a80e960868c">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#af949eaa74ff927c87ab4cffd21588887">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#aff4325c8f04ddb25bb167da4245604c0">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#ae9f0f6bd9237b6424b25481c93b9382f">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#af5df00643f0ecb5a785034984e93fd3d">low_power::ArduinoLowPowerSAMD</a>.</p>
 
 </div>
 </div>
@@ -259,7 +261,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 
 <p>reset the processing </p>
 
-<p>Reimplemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#ae914c9331c812500f1d22578d6d855f6">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#ab684c13a609345275044b72e51d10848">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#aac9d53074e11b353bcb3d43d18a5f594">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#aff30d0f1c7113a5b264d8f5d015743f4">low_power::ArduinoLowPowerRP2040</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">low_power::ArduinoLowPowerSAMD</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a13d6278fa7f4845a2410ef52d817f42d">low_power::ArduinoLowPowerESP32</a>.</p>
+<p>Reimplemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#ae914c9331c812500f1d22578d6d855f6">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#ab684c13a609345275044b72e51d10848">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#aac9d53074e11b353bcb3d43d18a5f594">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#aff30d0f1c7113a5b264d8f5d015743f4">low_power::ArduinoLowPowerRP2040</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#aa3e77d1505f4ae7e51c70770c2c764ff">low_power::ArduinoLowPowerSAMD</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerDesktop.html#a43f7c2f33f902bc21d0c21e0a1c71806">low_power::ArduinoLowPowerDesktop</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a13d6278fa7f4845a2410ef52d817f42d">low_power::ArduinoLowPowerESP32</a>.</p>
 
 </div>
 </div>
@@ -289,7 +291,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 
 <p>Provides information if the indicated mode is supported. </p>
 
-<p>Reimplemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#a46ecf56d8e76582882f756054bdd8a94">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a0b2229a51b2406e3b4880cb83c05792a">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a9a09c192a4d380690113f47ddb5060df">low_power::ArduinoLowPowerESP32</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#a0f47c639da819d1ebb3f851172321fba">low_power::ArduinoLowPowerESP8266</a>.</p>
+<p>Reimplemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#a46ecf56d8e76582882f756054bdd8a94">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerDesktop.html#a9bbc38456bca20b9fabceff936747705">low_power::ArduinoLowPowerDesktop</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a0b2229a51b2406e3b4880cb83c05792a">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a9a09c192a4d380690113f47ddb5060df">low_power::ArduinoLowPowerESP32</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#a0f47c639da819d1ebb3f851172321fba">low_power::ArduinoLowPowerESP8266</a>.</p>
 
 </div>
 </div>
@@ -319,7 +321,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 
 <p>Returns true if processing is possible in the current sleep mode. </p>
 
-<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#af6ec41ba6e232250df85dfd988976ddf">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a52423d0bacdc4f7a9589919905d2d3f7">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#ac5d4bf9c99f4ff43732953f7ef2797f7">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#a1005be54ab7dab4a7fb54e61c9fd1e2f">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#a3b5dc9abe26920980d6a02bd8b3dc1fb">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">low_power::ArduinoLowPowerSAMD</a>.</p>
+<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#af6ec41ba6e232250df85dfd988976ddf">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a52423d0bacdc4f7a9589919905d2d3f7">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#ac5d4bf9c99f4ff43732953f7ef2797f7">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#a1005be54ab7dab4a7fb54e61c9fd1e2f">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#a3b5dc9abe26920980d6a02bd8b3dc1fb">low_power::ArduinoLowPowerRP2040</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a397f40e653076d2ccff79a9b6bee8f10">low_power::ArduinoLowPowerSAMD</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerDesktop.html#a8e9d328e8b3029e54dd5607f60a3ce35">low_power::ArduinoLowPowerDesktop</a>.</p>
 
 </div>
 </div>
@@ -359,7 +361,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 
 <p>Defines the sleep time. </p>
 
-<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a7a4bc5247a3e13b56d7986953ffac4a8">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#a224a16f4b95c520b37bf240cea29baac">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a0e94a398a89fec2c7ca56ff88e554850">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#adc164f9c7a4fb7954c04583ed4f2c291">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#a8d52d1f2363194bd4cec19320070ab49">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">low_power::ArduinoLowPowerSAMD</a>.</p>
+<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a7a4bc5247a3e13b56d7986953ffac4a8">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#a224a16f4b95c520b37bf240cea29baac">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerDesktop.html#a57ba667dec77099483230f54653f1988">low_power::ArduinoLowPowerDesktop</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a0e94a398a89fec2c7ca56ff88e554850">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#adc164f9c7a4fb7954c04583ed4f2c291">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#a8d52d1f2363194bd4cec19320070ab49">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a91d6c2079c95723d96c7b5b4a30b8ccf">low_power::ArduinoLowPowerSAMD</a>.</p>
 
 </div>
 </div>
@@ -389,7 +391,7 @@ sleep_mode_enum_t&#160;</td><td class="memItemRight" valign="bottom"><b>sleep_mo
 
 <p>Sets processor into sleep mode. </p>
 
-<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#add2c3e415cb5d521ebe4a4fe793caf7a">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a24acebe800a026ed74e3d099ddad0aad">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a507b64a4469c4fb175df8a12c4945ce6">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#aef80685f725384304ad7702043d40b6e">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#addf5e54b8e9c56dfffa102fd8c4105aa">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a8bbbb651ddde9665431aafdd6dd83b7c">low_power::ArduinoLowPowerSAMD</a>.</p>
+<p>Implemented in <a class="el" href="classlow__power_1_1ArduinoLowPowerATTiny.html#add2c3e415cb5d521ebe4a4fe793caf7a">low_power::ArduinoLowPowerATTiny</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerDesktop.html#a761d044f6794b0ddac21303d39af0ffc">low_power::ArduinoLowPowerDesktop</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerTemplate.html#a24acebe800a026ed74e3d099ddad0aad">low_power::ArduinoLowPowerTemplate</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP32.html#a507b64a4469c4fb175df8a12c4945ce6">low_power::ArduinoLowPowerESP32</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerESP8266.html#aef80685f725384304ad7702043d40b6e">low_power::ArduinoLowPowerESP8266</a>, <a class="el" href="classlow__power_1_1ArduinoLowPowerRP2040.html#addf5e54b8e9c56dfffa102fd8c4105aa">low_power::ArduinoLowPowerRP2040</a>, and <a class="el" href="classlow__power_1_1ArduinoLowPowerSAMD.html#a8bbbb651ddde9665431aafdd6dd83b7c">low_power::ArduinoLowPowerSAMD</a>.</p>
 
 </div>
 </div>
