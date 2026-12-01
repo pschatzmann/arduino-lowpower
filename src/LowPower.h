@@ -12,6 +12,8 @@
 #  include "LowPowerSAMD.h"
 #elif defined(ARDUINO_attiny) || defined(ARDUINO_ARCH_AVR)
 #  include "LowPowerATTiny.h"
+#elif defined(IS_DESKTOP) || defined(__linux__) || defined(_WIN32) || defined(__APPLE__)
+#  include "LowPowerDesktop.h"  // e.g. Arduino-Emulator: a dummy (sleep = delay)
 #else
 #  error The library is not compatible with your board
 #endif

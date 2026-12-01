@@ -14,6 +14,7 @@ This library allows the use of the low power features for the following architec
 - RP2040
 - SAMD
 - AVR: ATTiny and ATmega (e.g. Arduino Nano, Uno)
+- Desktop (e.g. [Arduino-Emulator](https://github.com/pschatzmann/Arduino-Emulator)): a dummy implementation, so that sketches compile unchanged; a sleep just waits for the sleep time
 
 We support the sleep modes lightSleep and deepSleep: The difference between them is the power saving and wakeup time.
 
@@ -58,6 +59,7 @@ There is a [common API](https://pschatzmann.github.io/arduino-lowpower/classlow_
 - [ESP8266](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerESP8266.html)
 - [SAMD](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerSAMD.html)
 - [AVR (ATTiny, ATmega)](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerATTiny.html)
+- [Desktop (dummy)](https://pschatzmann.github.io/arduino-lowpower/classlow__power_1_1ArduinoLowPowerDesktop.html)
 
 ## Project Status
 
